@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/white">
+
+    <!-- Toolbar -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar_debug"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/accent"
+        app:title="@string/debug_title"
+        app:titleTextColor="@color/white"
+        app:navigationIcon="@android:drawable/ic_menu_revert" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <!-- Заголовок -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/debug_heading"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="@color/black" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/debug_description"
+                android:textSize="14sp"
+                android:textColor="@color/grey_text"
+                android:layout_marginTop="8dp" />
+
+            <!-- Поле введення URL -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                app:boxCornerRadiusTopStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusBottomEnd="12dp">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_debug_url"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/debug_url_hint"
+                    android:inputType="textUri"
+                    android:textSize="16sp" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Кнопка "Відкрити" -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_debug_open"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="@string/debug_open"
+                android:textSize="16sp"
+                android:layout_marginTop="16dp"
+                app:cornerRadius="12dp" />
+
+            <!-- Результат парсингу -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/debug_result_label"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/black"
+                android:layout_marginTop="24dp" />
+
+            <TextView
+                android:id="@+id/tv_debug_result"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="—"
+                android:textSize="14sp"
+                android:textColor="@color/grey_text"
+                android:layout_marginTop="8dp"
+                android:padding="12dp"
+                android:background="@color/grey_light" />
+
+            <!-- Швидкі посилання для тестування -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/debug_quick_links"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/black"
+                android:layout_marginTop="24dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_quick_home"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:text="bookshelf://home"
+                android:textSize="12sp"
+                android:layout_marginTop="8dp"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                app:cornerRadius="8dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_quick_detail"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:text="bookshelf://books/1"
+                android:textSize="12sp"
+                android:layout_marginTop="4dp"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                app:cornerRadius="8dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_quick_catalog"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:text="bookshelf://catalog?filter=new"
+                android:textSize="12sp"
+                android:layout_marginTop="4dp"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                app:cornerRadius="8dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_quick_invite"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:text="bookshelf://invite/TEST123"
+                android:textSize="12sp"
+                android:layout_marginTop="4dp"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                app:cornerRadius="8dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_quick_notifications"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:text="bookshelf://notifications"
+                android:textSize="12sp"
+                android:layout_marginTop="4dp"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                app:cornerRadius="8dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_quick_https"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:text="https://bookshelf.com/books/999"
+                android:textSize="12sp"
+                android:layout_marginTop="4dp"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                app:cornerRadius="8dp" />
+
+            <!-- Лог навігації -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/debug_nav_log"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/black"
+                android:layout_marginTop="24dp" />
+
+            <TextView
+                android:id="@+id/tv_debug_nav_log"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="—"
+                android:textSize="12sp"
+                android:textColor="@color/grey_text"
+                android:layout_marginTop="8dp"
+                android:padding="12dp"
+                android:background="@color/grey_light"
+                android:fontFamily="monospace" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+
+    <application
+        android:name=".BookShelfApp"
+        android:allowBackup="true"
+        android:icon="@color/primary"
+        android:label="@string/app_name"
+        android:roundIcon="@color/primary"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.BookShelf"
+        tools:targetApi="31">
+
+        <!--
+            Login — стартовий екран (LAUNCHER).
+            Практична 5: Також приймає deep links.
+            Якщо користувач не авторизований — зберігає pending deep link,
+            після авторизації передає його в MainActivity.
+        -->
+        <activity
+            android:name=".LoginActivity"
+            android:exported="true"
+            android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Кастомна URI-схема: bookshelf:// -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="bookshelf" />
+            </intent-filter>
+            <!-- HTTPS App Links: https://bookshelf.com/... -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="https"
+                    android:host="bookshelf.com" />
+            </intent-filter>
+        </activity>
+
+        <!--
+            Практична 5: MainActivity з intent-filter для deep links.
+            Обробляє deep links коли застосунок вже запущений (теплий старт).
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask">
+            <!-- Кастомна URI-схема: bookshelf:// -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="bookshelf" />
+            </intent-filter>
+            <!-- HTTPS App Links: https://bookshelf.com/... -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="https"
+                    android:host="bookshelf.com" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BookDetailActivity"
+            android:parentActivityName=".MainActivity" />
+
+        <activity
+            android:name=".AddBookActivity"
+            android:parentActivityName=".MainActivity" />
+
+        <!-- Практична 4: Нові екрани -->
+        <activity
+            android:name=".LockScreenActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".SecuritySettingsActivity"
+            android:parentActivityName=".MainActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ConfirmActionActivity"
+            android:exported="false" />
+
+        <!-- Практична 5: Нові екрани -->
+        <activity
+            android:name=".InviteActivity"
+            android:parentActivityName=".MainActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".DebugDeepLinkActivity"
+            android:parentActivityName=".MainActivity"
+            android:exported="false" />
+
+    </application>
+
+</manifest>
